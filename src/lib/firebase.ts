@@ -5,8 +5,10 @@ import firebaseConfig from '../../firebase-applet-config.json';
 
 const app = initializeApp(firebaseConfig);
 
-// CRITICAL: The app will break without specifying the correct databaseId
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+// Connect to custom database if specified and not default, otherwise fall back to default
+export const db = (firebaseConfig.firestoreDatabaseId && firebaseConfig.firestoreDatabaseId !== '(default)')
+  ? getFirestore(app, firebaseConfig.firestoreDatabaseId)
+  : getFirestore(app);
 export const auth = getAuth(app);
 export const authProvider = new GoogleAuthProvider();
 export { signInWithPopup, signOut };
